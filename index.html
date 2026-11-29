@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>焚香许愿 · 求签</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14182b;--panel:#1d2340;--ink:#ece6d6;--dim:#a9a6b8;--gold:#d9a441;--jade:#6fb39b;--red:#c8553d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#262d52,var(--bg) 60%);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;line-height:1.8;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:2rem;letter-spacing:.3em;text-align:center;margin:8px 0 4px;color:var(--gold)}
+.sub{text-align:center;color:var(--dim);margin:0 0 24px;font-size:.95rem}
+section{display:none}section.on{display:block}
+label{display:block;margin:0 0 8px}
+textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid #3a4272;border-radius:8px;padding:12px;font:inherit;resize:vertical;min-height:96px}
+textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.chips button{background:none;color:var(--ink);border:1px solid #3a4272;border-radius:999px;padding:4px 16px;font:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#241a05;border-color:var(--gold)}
+.go{display:block;width:100%;background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px;font:700 1.05rem inherit;font-family:inherit;cursor:pointer}
+.go:disabled{opacity:.4;cursor:default}
+.altar{position:relative;height:250px;margin:0 0 18px;border-bottom:3px solid #5a4a2a}
+.burner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:150px;height:56px;background:linear-gradient(#9b7a35,#6f5521);border-radius:6px 6px 28px 28px}
+.stick{position:absolute;bottom:50px;width:5px;height:130px;background:#8a3a2b;border-radius:2px}
+.stick:nth-child(1){left:calc(50% - 34px)}.stick:nth-child(2){left:calc(50% - 2px)}.stick:nth-child(3){left:calc(50% + 30px)}
+.stick.lit::after{content:"";position:absolute;top:-4px;left:-1px;width:7px;height:7px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 10px 4px #ff6a1c}
+.sm{position:absolute;bottom:182px;width:14px;height:14px;border-radius:50%;background:rgba(236,230,214,.28);filter:blur(5px);animation:rise 3.2s ease-out forwards;pointer-events:none}
+@keyframes rise{to{transform:translate(var(--dx),-150px) scale(4);opacity:0}}
+.prog{text-align:center;color:var(--dim);margin:0 0 14px;min-height:1.8em}
+.tube{width:90px;height:130px;margin:10px auto 22px;background:linear-gradient(90deg,#7b2d22,#a8442f,#7b2d22);border-radius:10px 10px 18px 18px;position:relative;display:grid;place-items:center;font-size:1.8rem;color:var(--gold)}
+.tube::before{content:"";position:absolute;top:-34px;left:22px;width:46px;height:44px;background:repeating-linear-gradient(90deg,#d9b46a 0 5px,#b88d44 5px 8px);border-radius:3px 3px 0 0}
+.tube.shake{animation:shk .18s linear 7}
+@keyframes shk{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.card{background:var(--panel);border:1px solid #3a4272;border-radius:12px;padding:24px 22px;animation:fade .8s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.no{color:var(--dim);margin:0;font-size:.9rem}
+.grade{font-size:2.6rem;font-weight:700;margin:2px 0 10px;letter-spacing:.2em}
+.g0,.g1{color:var(--gold)}.g2,.g3{color:var(--jade)}.g4,.g5{color:#b9a0d8}
+.poem{border-left:3px solid var(--gold);padding-left:14px;margin:12px 0 18px;font-size:1.15rem;letter-spacing:.1em}
+.card h3{margin:16px 0 2px;font-size:1rem;color:var(--gold)}
+.card p{margin:0}
+.fine{color:var(--dim);font-size:.82rem;margin-top:18px}
+.ghost{background:none;border:1px solid #3a4272;color:var(--ink);border-radius:8px;padding:10px;width:100%;margin-top:12px;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sm,.tube.shake,.card{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>焚香许愿</h1>
+<p class="sub">心诚则灵，静心一愿</p>
+
+<section id="s1" class="on">
+<label for="wish">你想许什么愿？</label>
+<textarea id="wish" maxlength="80" placeholder="例如：希望今年的生意顺利。"></textarea>
+<div class="chips" id="chips" role="group" aria-label="愿望类别"></div>
+<button class="go" id="b1">去上香</button>
+</section>
+
+<section id="s2">
+<div class="altar" id="altar"><div class="stick"></div><div class="stick"></div><div class="stick"></div><div class="burner"></div></div>
+<p class="prog" id="prog">先点燃三炷香。</p>
+<button class="go" id="b2">点燃三炷香</button>
+</section>
+
+<section id="s3">
+<div class="tube" id="tube" aria-hidden="true">签</div>
+<p class="prog">默念你的愿望，然后摇动签筒。</p>
+<button class="go" id="b3">摇签</button>
+</section>
+
+<section id="s4">
+<div class="card" id="res"></div>
+<button class="ghost" id="again">再许一愿</button>
+</section>
+</main>
+
+<script>
+(function(){
+var cats=["感情","事业","财运","健康","学业","平安"],cat="平安";
+var G=["上上签","上签","中上签","中签","中下签","下签"],W=[8,17,25,25,15,10];
+var F=[
+[0,"春雷一动万山开，贵人携风自远来。","时机已到，积压已久的事会有突破，且有人愿意帮你一把。","宜主动开口、把握机会","忌骄傲自满、独占功劳"],
+[0,"云开月朗照前程，所愿如期次第成。","阴霾散去，心里悬着的事会按节奏落地，不必再反复担忧。","宜按计划推进、感恩相助的人","忌临门一脚时松懈"],
+[1,"江上帆轻顺水行，只需稳舵莫回头。","大势对你有利，只要方向不改，进展会比预期顺。","宜坚持当前路线","忌中途频繁换方向"],
+[1,"灯火渐明归路暖，良缘好事在途中。","好消息在路上，但还没到，需要一点耐心等它靠近。","宜保持联系、多露面","忌催促对方或自己"],
+[2,"晨露未晞花待放，再添一勺养根功。","你已经做对了大半，差的是最后的积累，而非运气。","宜补足细节、多做准备","忌因没立刻见效就放弃"],
+[2,"路遇岔口莫心焦，转角自有小桥横。","眼前有选择的纠结，但无论走哪边都有出路，别被焦虑拖住。","宜先小步试探","忌一次押上全部"],
+[3,"不疾不徐守本分，时来风自送云轻。","平平稳稳之签，没有大起大落，守好手上的事就是最好的运势。","宜守成、维护旧关系","忌冒进、贪快"],
+[3,"静水深流藏玉意，宜守宜观莫急求。","事情还在酝酿，现在最需要的是观察和等待，而不是出手。","宜多听多看","忌在信息不足时下结论"],
+[4,"雾锁长桥看不清，缓行三步见分明。","前方有些不明朗，容易误判。放慢脚步，答案会自己显出来。","宜核实信息、请教明白人","忌轻信传言和承诺"],
+[4,"逆风执炬光虽小，护住一点便可行。","阻力偏大，但你手里仍有可用的东西，守住核心，不必样样都争。","宜缩小目标、保存体力","忌硬碰硬"],
+[5,"寒枝暂敛花间影，待到春深自有声。","现在是低谷与蛰伏期，不宜强求。此签是提醒你休整，不是判你失败。","宜休息、整理、反思","忌冲动决定、赌气行事"],
+[5,"潮退礁露难行舟，且泊岸边养锐锋。","条件暂时不具备，勉强出发容易受挫。把时间用来磨练自己。","宜学习新技能、积蓄力量","忌借钱或冒险投入"]
+];
+var A={
+"感情":["关系有向好的迹象，坦诚表达会让你得到回应。","不必急着定论，用相处的细节去判断，而不是靠猜。","先照顾好自己的情绪，别在低落时做感情上的重大决定。"],
+"事业":["有机会被看见，主动展示成果比等待认可更有效。","把手头项目做扎实，积累比跳槽或转型更划算。","暂缓大动作，先修复短板，等下一个窗口。"],
+"财运":["有进账或合作的机会，但仍要看清条款再签字。","守住现金流，稳健配置，不追短期暴利。","避免高风险和借贷投入，控制开支，先保本。"],
+"健康":["状态不错，维持作息运动即可。","保持规律，留意小毛病别拖。","身体在提醒你休息，若有不适请及时看医生，签文不能代替诊断。"],
+"学业":["努力会被回报，适合冲刺和报名考试。","基础题多做多练，稳扎稳打。","调整方法比加时更重要，可向老师或同学求助。"],
+"平安":["整体顺遂，出行与日常皆宜安心。","日常小心即可，凡事留有余地。","多留心安全细节，遇事不慌，先稳住。"]
+};
+var $=function(i){return document.getElementById(i)};
+function show(n){["s1","s2","s3","s4"].forEach(function(s){$(s).className=s==="s"+n?"on":""})}
+var chips=$("chips");
+cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)})};chips.appendChild(b)});
+
+var wishText="",lit=false,bows=0,sm=null;
+$("b1").onclick=function(){wishText=$("wish").value.trim();show(2)};
+function puff(){var e=document.createElement("i");e.className="sm";var k=[-32,0,32][Math.floor(Math.random()*3)];e.style.left="calc(50% + "+(k-6)+"px)";e.style.setProperty("--dx",(Math.random()*40-20)+"px");$("altar").appendChild(e);setTimeout(function(){e.remove()},3300)}
+$("b2").onclick=function(){
+ if(!lit){lit=true;[].forEach.call(document.querySelectorAll(".stick"),function(s){s.classList.add("lit")});sm=setInterval(puff,450);$("prog").textContent="香已点燃。请合十，默念愿望，拜三拜（0/3）。";$("b2").textContent="拜";return}
+ bows++;
+ if(bows<3){$("prog").textContent="请继续拜（"+bows+"/3）。";return}
+ clearInterval(sm);$("prog").textContent="三拜已毕，请去求签。";$("b2").textContent="去求签";
+ $("b2").onclick=function(){show(3)}
+};
+function pick(){var t=W.reduce(function(a,b){return a+b}),r=Math.random()*t,i=0;for(;i<W.length;i++){r-=W[i];if(r<0)break}
+ var pool=F.filter(function(f){return f[0]===i});return pool[Math.floor(Math.random()*pool.length)]}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("b3").onclick=function(){
+ var tube=$("tube"),b=$("b3");b.disabled=true;tube.classList.add("shake");
+ setTimeout(function(){
+  tube.classList.remove("shake");
+  var f=pick(),n=Math.floor(Math.random()*99)+1,g=f[0],tier=g<2?0:g<4?1:2;
+  $("res").innerHTML='<p class="no">第 '+n+' 签'+(wishText?' · 所求：'+esc(wishText):'')+' · '+cat+'</p><div class="grade g'+g+'">'+G[g]+'</div><div class="poem">'+f[1].replace("，","，<br>")+'</div><h3>解签</h3><p>'+f[2]+'</p><h3>'+cat+'</h3><p>'+A[cat][tier]+'</p><h3>宜忌</h3><p>'+f[3]+'；'+f[4]+'。</p><p class="fine">签文为娱乐创作，请勿作为投资、医疗或重大决定的依据。</p>';
+  b.disabled=false;show(4)
+ },1400)
+};
+$("again").onclick=function(){lit=false;bows=0;[].forEach.call(document.querySelectorAll(".stick"),function(s){s.classList.remove("lit")});$("prog").textContent="先点燃三炷香。";$("b2").textContent="点燃三炷香";rebind();$("wish").value="";show(1)};
+function rebind(){var b=$("b2");b.onclick=function(){
+ if(!lit){lit=true;[].forEach.call(document.querySelectorAll(".stick"),function(s){s.classList.add("lit")});sm=setInterval(puff,450);$("prog").textContent="香已点燃。请合十，默念愿望，拜三拜（0/3）。";b.textContent="拜";return}
+ bows++;
+ if(bows<3){$("prog").textContent="请继续拜（"+bows+"/3）。";return}
+ clearInterval(sm);$("prog").textContent="三拜已毕，请去求签。";b.textContent="去求签";b.onclick=function(){show(3)}}}
+})();
+</script>
+</body>
+</html>
