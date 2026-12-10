@@ -3,139 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>焚香许愿 · 求签</title>
+<title>愿境 · 许愿之旅</title>
+<meta name="claude:search" content="中文互动许愿游戏。玩家先创建与自己年龄性别相符的小人，在地图上选择黄大仙祠、道观、教堂或印度庙，完成焚香、掷筊、烛光祷告或献花点灯等仪式，获得神明的指引。带粒子特效和合成音效。类似线上求签、神签小游戏。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14182b;--panel:#1d2340;--ink:#ece6d6;--dim:#a9a6b8;--gold:#d9a441;--jade:#6fb39b;--red:#c8553d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#262d52,var(--bg) 60%);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;line-height:1.8;min-height:100vh}
-main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
-h1{font-size:2rem;letter-spacing:.3em;text-align:center;margin:8px 0 4px;color:var(--gold)}
-.sub{text-align:center;color:var(--dim);margin:0 0 24px;font-size:.95rem}
-section{display:none}section.on{display:block}
-label{display:block;margin:0 0 8px}
-textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid #3a4272;border-radius:8px;padding:12px;font:inherit;resize:vertical;min-height:96px}
-textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-.chips button{background:none;color:var(--ink);border:1px solid #3a4272;border-radius:999px;padding:4px 16px;font:inherit;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--gold);color:#241a05;border-color:var(--gold)}
-.go{display:block;width:100%;background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px;font:700 1.05rem inherit;font-family:inherit;cursor:pointer}
-.go:disabled{opacity:.4;cursor:default}
-.altar{position:relative;height:250px;margin:0 0 18px;border-bottom:3px solid #5a4a2a}
-.burner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:150px;height:56px;background:linear-gradient(#9b7a35,#6f5521);border-radius:6px 6px 28px 28px}
-.stick{position:absolute;bottom:50px;width:5px;height:130px;background:#8a3a2b;border-radius:2px}
-.stick:nth-child(1){left:calc(50% - 34px)}.stick:nth-child(2){left:calc(50% - 2px)}.stick:nth-child(3){left:calc(50% + 30px)}
-.stick.lit::after{content:"";position:absolute;top:-4px;left:-1px;width:7px;height:7px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 10px 4px #ff6a1c}
-.sm{position:absolute;bottom:182px;width:14px;height:14px;border-radius:50%;background:rgba(236,230,214,.28);filter:blur(5px);animation:rise 3.2s ease-out forwards;pointer-events:none}
-@keyframes rise{to{transform:translate(var(--dx),-150px) scale(4);opacity:0}}
-.prog{text-align:center;color:var(--dim);margin:0 0 14px;min-height:1.8em}
-.tube{width:90px;height:130px;margin:10px auto 22px;background:linear-gradient(90deg,#7b2d22,#a8442f,#7b2d22);border-radius:10px 10px 18px 18px;position:relative;display:grid;place-items:center;font-size:1.8rem;color:var(--gold)}
-.tube::before{content:"";position:absolute;top:-34px;left:22px;width:46px;height:44px;background:repeating-linear-gradient(90deg,#d9b46a 0 5px,#b88d44 5px 8px);border-radius:3px 3px 0 0}
-.tube.shake{animation:shk .18s linear 7}
-@keyframes shk{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-.card{background:var(--panel);border:1px solid #3a4272;border-radius:12px;padding:24px 22px;animation:fade .8s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.no{color:var(--dim);margin:0;font-size:.9rem}
-.grade{font-size:2.6rem;font-weight:700;margin:2px 0 10px;letter-spacing:.2em}
-.g0,.g1{color:var(--gold)}.g2,.g3{color:var(--jade)}.g4,.g5{color:#b9a0d8}
-.poem{border-left:3px solid var(--gold);padding-left:14px;margin:12px 0 18px;font-size:1.15rem;letter-spacing:.1em}
-.card h3{margin:16px 0 2px;font-size:1rem;color:var(--gold)}
-.card p{margin:0}
-.fine{color:var(--dim);font-size:.82rem;margin-top:18px}
-.ghost{background:none;border:1px solid #3a4272;color:var(--ink);border-radius:8px;padding:10px;width:100%;margin-top:12px;font:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.sm,.tube.shake,.card{animation:none}}
+:root{--bg:#14182b;--panel:#1d2340;--ink:#ece6d6;--dim:#a9a6b8;--gold:#d9a441;--red:#c8553d;--ln:#3a4272;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,var(--b2,#262d52),var(--bg) 65%);color:var(--ink);font-family:"Noto Serif SC","Songti SC",STSong,serif;line-height:1.8;min-height:100vh;transition:background 1s}
+main{max-width:520px;margin:0 auto;padding:24px 18px 48px;position:relative}
+#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,#fff3c4,transparent 70%);opacity:0;pointer-events:none;z-index:6}
+#flash.go{animation:fl 1.4s ease-out}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+#snd{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:9;background:var(--panel);border:1px solid var(--ln);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+h1{font-size:2.1rem;letter-spacing:.4em;text-align:center;margin:4px 0;color:var(--gold)}
+.sub{text-align:center;color:var(--dim);margin:0 0 16px}
+section{display:none}section.on{display:block;animation:in .6s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+label{display:block;margin:12px 0 4px;color:var(--dim);font-size:.9rem}
+input,textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1;min-width:64px;background:none;color:var(--ink);border:1px solid var(--ln);border-radius:999px;padding:4px 10px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#241a05;border-color:var(--gold)}
+.pv{display:flex;justify-content:center;align-items:flex-end;height:150px;margin:8px 0}
+.go{display:block;width:100%;background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px;font:700 1.05rem "Noto Serif SC",serif;cursor:pointer;margin-top:18px}
+.go:disabled{opacity:.45;cursor:default}
+.ghost{background:none;border:1px solid var(--ln);color:var(--ink);border-radius:8px;padding:10px;width:100%;margin-top:10px;font:inherit;cursor:pointer}
+#map{position:relative;height:430px;border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.bld{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:var(--ink);font:inherit;text-align:center;cursor:pointer;animation:fl2 3s ease-in-out infinite}
+.bld span{display:block;font-size:2.7rem;line-height:1.1;filter:drop-shadow(0 0 10px var(--c))}
+.bld b{background:rgba(20,24,43,.75);border-radius:999px;padding:1px 10px;font-size:.85rem}
+.bld:hover span{transform:scale(1.15)}.bld span{transition:.3s}
+@keyframes fl2{50%{margin-top:-5px}}
+#me{position:absolute;width:44px;height:74px;transform:translate(-50%,-100%);transition:left 2.2s ease-in-out,top 2.2s ease-in-out;z-index:3}
+#me.walk svg{animation:bob .35s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(2deg)}}
+.hint{text-align:center;color:var(--dim);margin:10px 0}
+#altar{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:14px;height:220px;font-size:2.8rem;border-bottom:3px solid #5a4a2a;margin:12px 0;background:radial-gradient(circle at 50% 75%,rgba(255,200,100,calc(var(--g,0)*.4)),transparent 62%)}
+#altar.shk{animation:shk .16s linear 7}@keyframes shk{50%{transform:rotate(3deg)}0%,100%{transform:rotate(-3deg)}}
+#altar i{font-style:normal;animation:fl2 3s ease-in-out infinite}
+.prog{text-align:center;min-height:3.4em;color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--ln);border-radius:12px;padding:22px;animation:in .9s ease both}
+.who{display:flex;gap:12px;align-items:flex-end;color:var(--dim);font-size:.9rem;margin-bottom:6px}
+.grade{font-size:2.5rem;font-weight:700;letter-spacing:.2em;margin:2px 0 8px}
+.t0{color:var(--gold)}.t1{color:#7fc8ae}.t2{color:#b9a0d8}
+.poem{border-left:3px solid var(--gold);padding-left:14px;margin:10px 0 16px;font-size:1.12rem;letter-spacing:.08em}
+.card h3{margin:14px 0 0;font-size:1rem;color:var(--gold)}.card p{margin:0}
+.fine{color:var(--dim);font-size:.8rem;margin-top:16px!important}
 </style>
 </head>
 <body>
+<canvas id="cv"></canvas><div id="flash"></div>
+<button id="snd" aria-label="音效开关">🔊</button>
 <main>
-<h1>焚香许愿</h1>
-<p class="sub">心诚则灵，静心一愿</p>
+<section id="s0" class="on">
+<h1>愿境</h1><p class="sub">创建你的化身，走进殿堂，许下心愿</p>
+<div class="pv" id="pv"></div>
+<label for="nm">你的名字</label><input id="nm" maxlength="8" placeholder="旅人">
+<div class="row"><div><label for="ag">年龄</label><input id="ag" type="number" min="1" max="100" value="25"></div>
+<div><label>性别</label><div class="seg" id="gd"></div></div></div>
+<label for="ws">你的愿望</label><textarea id="ws" maxlength="80" placeholder="例如：希望今年的生意顺利。"></textarea>
+<label>愿望类别</label><div class="seg" id="ct"></div>
+<button class="go" id="b0">化身出发</button>
+</section>
 
-<section id="s1" class="on">
-<label for="wish">你想许什么愿？</label>
-<textarea id="wish" maxlength="80" placeholder="例如：希望今年的生意顺利。"></textarea>
-<div class="chips" id="chips" role="group" aria-label="愿望类别"></div>
-<button class="go" id="b1">去上香</button>
+<section id="s1">
+<div id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5a4a"/><stop offset="1" stop-color="#1c3a38"/></linearGradient></defs><rect width="100" height="100" fill="url(#gr)"/><path d="M0 44 Q30 36 52 46 T100 40" stroke="#3e7fa8" stroke-width="6" fill="none" opacity=".65"/><path d="M50 100 Q48 78 28 60 M50 100 Q52 74 72 56 M50 100 L50 22 M50 24 Q30 24 24 26 M50 24 Q70 24 76 26" stroke="#c9b27a" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round"/></svg>
+<div id="me"></div></div>
+<p class="hint" id="mt">点击一座殿堂，你的化身会走过去。</p>
 </section>
 
 <section id="s2">
-<div class="altar" id="altar"><div class="stick"></div><div class="stick"></div><div class="stick"></div><div class="burner"></div></div>
-<p class="prog" id="prog">先点燃三炷香。</p>
-<button class="go" id="b2">点燃三炷香</button>
+<h1 id="rt" style="font-size:1.6rem"></h1>
+<div id="altar"></div>
+<p class="prog" id="prog"></p>
+<button class="go" id="act"></button>
 </section>
 
 <section id="s3">
-<div class="tube" id="tube" aria-hidden="true">签</div>
-<p class="prog">默念你的愿望，然后摇动签筒。</p>
-<button class="go" id="b3">摇签</button>
-</section>
-
-<section id="s4">
 <div class="card" id="res"></div>
-<button class="ghost" id="again">再许一愿</button>
+<button class="ghost" id="b3a">换一座殿堂</button>
+<button class="ghost" id="b3b">重新创建人物</button>
 </section>
 </main>
 
 <script>
 (function(){
-var cats=["感情","事业","财运","健康","学业","平安"],cat="平安";
-var G=["上上签","上签","中上签","中签","中下签","下签"],W=[8,17,25,25,15,10];
-var F=[
-[0,"春雷一动万山开，贵人携风自远来。","时机已到，积压已久的事会有突破，且有人愿意帮你一把。","宜主动开口、把握机会","忌骄傲自满、独占功劳"],
-[0,"云开月朗照前程，所愿如期次第成。","阴霾散去，心里悬着的事会按节奏落地，不必再反复担忧。","宜按计划推进、感恩相助的人","忌临门一脚时松懈"],
-[1,"江上帆轻顺水行，只需稳舵莫回头。","大势对你有利，只要方向不改，进展会比预期顺。","宜坚持当前路线","忌中途频繁换方向"],
-[1,"灯火渐明归路暖，良缘好事在途中。","好消息在路上，但还没到，需要一点耐心等它靠近。","宜保持联系、多露面","忌催促对方或自己"],
-[2,"晨露未晞花待放，再添一勺养根功。","你已经做对了大半，差的是最后的积累，而非运气。","宜补足细节、多做准备","忌因没立刻见效就放弃"],
-[2,"路遇岔口莫心焦，转角自有小桥横。","眼前有选择的纠结，但无论走哪边都有出路，别被焦虑拖住。","宜先小步试探","忌一次押上全部"],
-[3,"不疾不徐守本分，时来风自送云轻。","平平稳稳之签，没有大起大落，守好手上的事就是最好的运势。","宜守成、维护旧关系","忌冒进、贪快"],
-[3,"静水深流藏玉意，宜守宜观莫急求。","事情还在酝酿，现在最需要的是观察和等待，而不是出手。","宜多听多看","忌在信息不足时下结论"],
-[4,"雾锁长桥看不清，缓行三步见分明。","前方有些不明朗，容易误判。放慢脚步，答案会自己显出来。","宜核实信息、请教明白人","忌轻信传言和承诺"],
-[4,"逆风执炬光虽小，护住一点便可行。","阻力偏大，但你手里仍有可用的东西，守住核心，不必样样都争。","宜缩小目标、保存体力","忌硬碰硬"],
-[5,"寒枝暂敛花间影，待到春深自有声。","现在是低谷与蛰伏期，不宜强求。此签是提醒你休整，不是判你失败。","宜休息、整理、反思","忌冲动决定、赌气行事"],
-[5,"潮退礁露难行舟，且泊岸边养锐锋。","条件暂时不具备，勉强出发容易受挫。把时间用来磨练自己。","宜学习新技能、积蓄力量","忌借钱或冒险投入"]
-];
-var A={
-"感情":["关系有向好的迹象，坦诚表达会让你得到回应。","不必急着定论，用相处的细节去判断，而不是靠猜。","先照顾好自己的情绪，别在低落时做感情上的重大决定。"],
-"事业":["有机会被看见，主动展示成果比等待认可更有效。","把手头项目做扎实，积累比跳槽或转型更划算。","暂缓大动作，先修复短板，等下一个窗口。"],
-"财运":["有进账或合作的机会，但仍要看清条款再签字。","守住现金流，稳健配置，不追短期暴利。","避免高风险和借贷投入，控制开支，先保本。"],
-"健康":["状态不错，维持作息运动即可。","保持规律，留意小毛病别拖。","身体在提醒你休息，若有不适请及时看医生，签文不能代替诊断。"],
-"学业":["努力会被回报，适合冲刺和报名考试。","基础题多做多练，稳扎稳打。","调整方法比加时更重要，可向老师或同学求助。"],
-"平安":["整体顺遂，出行与日常皆宜安心。","日常小心即可，凡事留有余地。","多留心安全细节，遇事不慌，先稳住。"]
-};
 var $=function(i){return document.getElementById(i)};
-function show(n){["s1","s2","s3","s4"].forEach(function(s){$(s).className=s==="s"+n?"on":""})}
-var chips=$("chips");
-cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)})};chips.appendChild(b)});
-
-var wishText="",lit=false,bows=0,sm=null;
-$("b1").onclick=function(){wishText=$("wish").value.trim();show(2)};
-function puff(){var e=document.createElement("i");e.className="sm";var k=[-32,0,32][Math.floor(Math.random()*3)];e.style.left="calc(50% + "+(k-6)+"px)";e.style.setProperty("--dx",(Math.random()*40-20)+"px");$("altar").appendChild(e);setTimeout(function(){e.remove()},3300)}
-$("b2").onclick=function(){
- if(!lit){lit=true;[].forEach.call(document.querySelectorAll(".stick"),function(s){s.classList.add("lit")});sm=setInterval(puff,450);$("prog").textContent="香已点燃。请合十，默念愿望，拜三拜（0/3）。";$("b2").textContent="拜";return}
- bows++;
- if(bows<3){$("prog").textContent="请继续拜（"+bows+"/3）。";return}
- clearInterval(sm);$("prog").textContent="三拜已毕，请去求签。";$("b2").textContent="去求签";
- $("b2").onclick=function(){show(3)}
+var U={g:"不指定",c:"平安"},CATS=["感情","事业","财运","健康","学业","平安"],GS=["男","女","不指定"];
+/* ---------- audio ---------- */
+var AC,ON=true;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tn(f,d,ty,v,dl){var c=ac();if(!c||!ON)return;var t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function nz(d,v,dl,fq){var c=ac();if(!c||!ON)return;var n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=fq||1800;g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+(dl||0))}
+var SD={
+bell:function(){[880,1320,2210].forEach(function(f,i){tn(f,2.4-i*.6,"sine",.14/(i+1))})},
+gong:function(){[98,147,221,293].forEach(function(f,i){tn(f,4,"sine",.2/(i+1))})},
+wood:function(){tn(230,.12,"triangle",.3);nz(.07,.25,0,900)},
+rat:function(){for(var i=0;i<14;i++)nz(.05,.16,i*.09,1200+Math.random()*1500)},
+chime:function(){[523,659,784,1047,1319].forEach(function(f,i){tn(f,1.8,"sine",.1,i*.14)})},
+ign:function(){nz(.3,.14,0,3000);tn(170,.25,"sine",.05)},
+rev:function(){[392,494,587,784,988].forEach(function(f,i){tn(f,2.6,"triangle",.1,i*.16)});tn(98,3,"sine",.12)},
+step:function(){tn(150,.06,"triangle",.07)},
+pad:function(){tn(110,8,"sine",.035);tn(165,8,"sine",.025)}
 };
-function pick(){var t=W.reduce(function(a,b){return a+b}),r=Math.random()*t,i=0;for(;i<W.length;i++){r-=W[i];if(r<0)break}
- var pool=F.filter(function(f){return f[0]===i});return pool[Math.floor(Math.random()*pool.length)]}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-$("b3").onclick=function(){
- var tube=$("tube"),b=$("b3");b.disabled=true;tube.classList.add("shake");
- setTimeout(function(){
-  tube.classList.remove("shake");
-  var f=pick(),n=Math.floor(Math.random()*99)+1,g=f[0],tier=g<2?0:g<4?1:2;
-  $("res").innerHTML='<p class="no">第 '+n+' 签'+(wishText?' · 所求：'+esc(wishText):'')+' · '+cat+'</p><div class="grade g'+g+'">'+G[g]+'</div><div class="poem">'+f[1].replace("，","，<br>")+'</div><h3>解签</h3><p>'+f[2]+'</p><h3>'+cat+'</h3><p>'+A[cat][tier]+'</p><h3>宜忌</h3><p>'+f[3]+'；'+f[4]+'。</p><p class="fine">签文为娱乐创作，请勿作为投资、医疗或重大决定的依据。</p>';
-  b.disabled=false;show(4)
- },1400)
-};
-$("again").onclick=function(){lit=false;bows=0;[].forEach.call(document.querySelectorAll(".stick"),function(s){s.classList.remove("lit")});$("prog").textContent="先点燃三炷香。";$("b2").textContent="点燃三炷香";rebind();$("wish").value="";show(1)};
-function rebind(){var b=$("b2");b.onclick=function(){
- if(!lit){lit=true;[].forEach.call(document.querySelectorAll(".stick"),function(s){s.classList.add("lit")});sm=setInterval(puff,450);$("prog").textContent="香已点燃。请合十，默念愿望，拜三拜（0/3）。";b.textContent="拜";return}
- bows++;
- if(bows<3){$("prog").textContent="请继续拜（"+bows+"/3）。";return}
- clearInterval(sm);$("prog").textContent="三拜已毕，请去求签。";b.textContent="去求签";b.onclick=function(){show(3)}}}
+function S(n){ac();if(SD[n])SD[n]()}
+$("snd").onclick=function(){ON=!ON;this.textContent=ON?"🔊":"🔇"};
+/* ---------- particles ---------- */
+var cv=$("cv"),cx=cv.getContext("2d"),P=[],run=0;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+function add(t,x,y,o){var l=o.l;P.push({t:t,x:x,y:y,vx:o.vx,vy:o.vy,l:l,m:l,s:o.s,c:o.c,r:0});if(!run){run=1;lp()}}
+function many(t,x,y,n){for(var i=0;i<n;i++){var r=Math.random;
+ if(t==="sm")add(t,x+(r()-.5)*30,y,{vx:(r()-.5)*.5,vy:-.5-r()*.6,l:140+r()*60,s:6,c:"#e8e2d2"});
+ if(t==="em")add(t,x+(r()-.5)*50,y,{vx:(r()-.5)*.6,vy:-.6-r()*1.1,l:80+r()*60,s:1.5+r()*1.8,c:r()<.5?"#ffb347":"#ffe08a"});
+ if(t==="sp"){var a=r()*6.28,v=1+r()*4;add(t,x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:60+r()*40,s:1.5+r()*2.2,c:r()<.5?"#ffd76a":"#fff0b8"})}
+ if(t==="pt")add(t,r()*innerWidth,-10-r()*200,{vx:(r()-.5)*.6,vy:1+r()*1.2,l:420,s:5+r()*5,c:r()<.5?"#f4a6c0":"#ffd1a8"})}}
+function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){p.l--;if(p.l<=0||p.y>cv.height+20)return 0;p.x+=p.vx;p.y+=p.vy;
+ if(p.t==="sp")p.vy+=.06;if(p.t==="pt"){p.x+=Math.sin(p.l/12)*.8;p.r+=.05}
+ cx.globalAlpha=Math.min(1,p.l/p.m*1.6)*(p.t==="sm"?.3:1);cx.fillStyle=p.c;cx.shadowBlur=p.t==="sm"?0:8;cx.shadowColor=p.c;cx.beginPath();
+ if(p.t==="sm")cx.arc(p.x,p.y,p.s+(p.m-p.l)*.1,0,6.3);else if(p.t==="pt")cx.ellipse(p.x,p.y,p.s,p.s*.5,p.r,0,6.3);else cx.arc(p.x,p.y,p.s,0,6.3);
+ cx.fill();return 1});
+ if(P.length)requestAnimationFrame(lp);else run=0}
+function AP(){var r=$("altar").getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.55]}
+function fx(k){var p=AP(),x=p[0],y=p[1];
+ if(k==="ig"){S("ign");many("sm",x,y-40,22);many("em",x,y-20,8)}
+ if(k==="bw"){S("bell");many("sm",x,y-40,8);many("sp",x,y-30,10)}
+ if(k==="gg"){S("gong");many("sp",x,y-30,26)}
+ if(k==="sh"){S("rat");$("altar").classList.add("shk");setTimeout(function(){$("altar").classList.remove("shk");S("wood");many("sp",x,y-60,24)},1100)}
+ if(k==="th"){S("wood");setTimeout(function(){S("wood")},220);many("sp",x,y-50,18)}
+ if(k==="ca"){S("ign");many("em",x,y-30,18)}
+ if(k==="pr"){S("chime");many("em",x,y,34)}
+ if(k==="fl"){S("chime");many("pt",x,y,36)}
+ if(k==="la"){S("ign");many("em",x,y-20,22)}}
+/* ---------- avatar ---------- */
+function av(g,a,w){var s=a<13?.66:a<18?.84:a<60?1:.94,hc=a>=60?"#e6e3dc":"#2b1c17",cl=g==="男"?"#4a78a8":g==="女"?"#c4607a":"#5fa08a",sk="#f0c9a0",
+ hb=g==="女"?'<path d="M15 36Q13 10 30 10Q47 10 45 36L46 60Q40 54 40 40L20 40Q20 54 14 60Z" fill="'+hc+'"/>':"",
+ hf=g==="女"?'<path d="M17 30Q18 15 30 15Q42 15 43 30Q34 22 30 23Q22 22 17 30Z" fill="'+hc+'"/>':'<path d="M17 32Q16 12 30 12Q44 12 43 32Q36 21 30 22Q23 21 17 32Z" fill="'+hc+'"/>',
+ bd=g==="女"?'<path d="M19 50H41L47 82H13Z" fill="'+cl+'"/><rect x="23" y="82" width="5" height="14" fill="'+sk+'"/><rect x="32" y="82" width="5" height="14" fill="'+sk+'"/>':'<rect x="18" y="50" width="24" height="30" rx="7" fill="'+cl+'"/><rect x="21" y="78" width="7" height="19" fill="#3b3f55"/><rect x="32" y="78" width="7" height="19" fill="#3b3f55"/>';
+ return '<svg viewBox="0 0 60 100" width="'+(w||44)+'" aria-hidden="true"><g transform="translate(30 100) scale('+s+') translate(-30 -100)">'+hb+bd+'<circle cx="30" cy="34" r="13" fill="'+sk+'"/>'+hf+'<circle cx="25.5" cy="35" r="1.5" fill="#222"/><circle cx="34.5" cy="35" r="1.5" fill="#222"/><path d="M26 41Q30 44 34 41" stroke="#8a4b3a" stroke-width="1.3" fill="none"/>'+(a>=60?'<rect x="46" y="58" width="2.4" height="40" fill="#8a6a3a"/>':'')+'</g></svg>'}
+function age(){return Math.max(1,Math.min(100,+$("ag").value||25))}
+function pv(){$("pv").innerHTML=av(U.g,age(),90)}
+function seg(id,list,key){var el=$(id);list.forEach(function(v){var b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",U[key]===v);b.onclick=function(){U[key]=v;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",x===b)});pv()};el.appendChild(b)})}
+seg("gd",GS,"g");seg("ct",CATS,"c");$("ag").oninput=pv;pv();
+/* ---------- content ---------- */
+var G=["上上签","上签","中上签","中签","中下签","下签"],W=[8,17,25,25,15,10];
+var GR="0142211113223233323333343433233222411444231313234113233334333324323233333432323133242444333332420401",DG="姜公封相|王道真误入桃源|鲁班训徒|调雏凤|韩信受辱跨下|王羲之归故里|仁贵归家|鸠占鹊巢|陶渊明赏菊|庞涓观阵|汉文帝赏柳|太白捞月|孟浩然寻梅|苏东坡贬黄州|明皇游月殿|皇叔遇水镜|萧何月下追韩信|杜鹃啼血|伏羲画八卦|雪梅教子|武则天赏花|桃园结义|卢生梦|白居易归隐|朱洪武登基|徐庶归家|越王勾践卧薪尝胆|白居易赏花|张翰思鲈|贵妃醉酒|蔡中兴建洛阳桥|孔明借东风|孔明入川|舜历山耕田|唐僧取经|谢安石东山高卧|东坡归隐|陶渊明归隐|夷齐让国|伯牙碎琴|张骞泛槎|王允献貂蝉|韩文公被贬|唐明皇游月宫|仁贵遇主|孤儿报冤|梁山伯祝英台|卓文君卖酒|司马相如题柱|伍员出关|御沟流红|匡衡凿壁借光|冯谖客孟尝|庄周梦蝶|郭暧尚公主|吕祖桃园醉酒|烂柯观棋|塞翁失马|东坡游赤壁|李白醉捞明月|十二金牌召岳飞|孔子守道|颜回乐道安贫|孟之反殿后|越王勾践栖会稽|义侠盗妻|管仲相齐|姜太公遇文王|韩文公遇雪|塞翁失马|庄周活鲋|王祥卧冰求鲤|孙霖中状元|崔巍求雨|伦文叙中状元|孙叔敖隐处海滨|公冶长入狱|曾点鼓瑟|穆桂英招亲|乐广释疑|陶渊明归隐|孔子击磬|赤松子牧羊|韩信弃楚归汉|刘备三顾草庐|侃母截发|魏武帝题字|高文举珍珠记|姜太公渭水钓鱼|范丹洗尘|月里嫦娥|司马相如题桥|孔子闻韶乐|伯牙访友|女娲炼石补天|山涛识阮籍|康王泥马渡江|薛仁贵投军|陶渊明赏菊|唐明皇击鼓催花".split("|"),GL=["上上签","上吉签","中吉签","中平签","下下签"],HM=[["大吉之签，所求多能如愿，宜把握当下积极行动。", "贵人当前，诸事顺遂，感恩回馈更添福气。", "时运亨通，心愿可成，切勿骄矜自满。", "喜事将至，前期努力将有回报，宜乘势而上。", "吉星高照，宜大胆开展计划，同时守住本分。", "天时地利俱备，所谋之事水到渠成。"], ["吉签，事情大体顺利，需保持耐心与诚意。", "有贵人相助，主动开口会得到回应。", "前路明朗，稳步前行必有收获，莫中途改向。", "好事渐近，宜把握机缘，勿拖延。", "努力有成，但仍需细心收尾，防小疏漏。", "顺势而行，人缘和合，宜与人合作。"], ["中吉，事可成，但要多一分耐性与准备。", "机会与挑战并存，稳扎稳打可得好结果。", "略有波折，但终归顺利，宜守信用。", "宜借助他人之力，团队合作比单打独斗强。", "心愿有望，须付出努力，莫存侥幸。", "先苦后甘，坚持下去自有回响。"], ["中平之签，不好不坏，守成为上，勿贪求。", "一切看你如何把握，宜审慎观察再行动。", "平稳度日即是福，宜静不宜躁。", "事有反复，宜多方查证，勿轻信他人。", "时机未全熟，宜暂缓重大决定，先做准备。", "凡事留有余地，守住本分，自有平安。"], ["下下之签，近期多阻，宜谨慎退守，勿强行出手。", "事与愿违之时，更要沉得住气，修身待时。", "不宜冒险投资或做重大决定，先保平安。", "低潮之时，宜反省自身，积蓄力量，静待转机。", "小人与是非易生，宜低调行事，少说多做。", "此签并非终局，是提醒你调整方向，再起仍有机会。"]],MOT={"c": ["0|牧人寻羊|走失的羊被牧人寻回，提醒你并未被遗忘，帮助与接纳都在路上。", "0|磐石上的房子|根基稳固的人经得起风雨，你所建立的将会站立得住。", "0|撒种的比喻|种在好土里的会结出丰盛果子，你的付出不会白费。", "0|五饼二鱼|你以为不够的，交出去后反而有余，别低估手里的小小资源。", "0|浪子回家|无论走了多远，回头永远不晚，家门一直为你敞开。", "0|清晨的喜乐|夜里或许有哭泣，早晨却带来欢呼，转机就在黎明。", "1|风浪中的小舟|风浪来时先别慌，平静不是没有风暴，而是内心有倚靠。", "1|旷野的吗哪|每日的供应够你走今天的路，不必为明天过度忧虑。", "1|山上的城|你的好行为会被人看见，不必刻意隐藏自己的光。", "1|葡萄树与枝子|与根源相连才能结果，别断了让你得力的关系与习惯。", "1|寡妇的两个小钱|心意比数量重要，尽你所能就已足够。", "1|门外叩门|有门会为你打开，只要你肯继续敲、继续问、继续寻找。", "1|好撒玛利亚人|在路上伸出援手的人，自己也会被祝福。", "2|旷野四十年|漫长的等待是预备的过程，请把耐心当作功课。", "2|约伯的试炼|苦难中不必强装坚强，诚实地呐喊也是祷告的一种。", "2|彼得入水|目光从风浪移向前方，你就不会往下沉。", "2|无花果树的第四年|再给它一年修整土壤，明年也许就会结果，也给自己一点时间。", "2|窄门|正确的路往往不宽、不热闹，请别因孤单而退缩。", "2|麦子与稗子|眼前的混杂不必急着清理，时候到了自会分明。", "2|拿撒勒的拒绝|不被家乡人认同并不否定你的价值，换个地方继续前行。"], "d": ["0|上善若水|水善利万物而不争，柔顺处下反成大事，今日宜以柔克刚。", "0|道法自然|顺着事物本来的样子去做，事半功倍，不必强求改变一切。", "0|大器晚成|真正重要的成就需要时间，你的晚到恰是成熟的一部分。", "0|曲则全|暂时的退让与弯曲，是为了保全更大的目标。", "0|千里之行|大事从脚下一步开始，现在动手，比继续思量更有力。", "0|阴阳相济|刚柔并用，进退得宜，你的两面都有用武之地。", "1|无为而治|少一些干预，多一些信任，事情会自己找到出路。", "1|知足不辱|懂得适可而止，才不会被欲望拖累，今日宜收而不宜贪。", "1|柔弱胜刚强|不硬碰硬的人往往笑到最后，宜示弱以退为进。", "1|返璞归真|回到最朴素的做法与初心，便是最好的捷径。", "1|和光同尘|收敛锋芒，与人和睦相处，人缘即是财运。", "1|不争之德|不去争夺反而没有人能与你争，宜以德服人。", "1|大巧若拙|真正的聪明不外露，看似笨拙的坚持反而最可靠。", "2|守静笃|心要静到极处，才看得清万物往复，请先让自己安定下来。", "2|自知者明|认清自己的长短，比看透别人更重要。", "2|少私寡欲|减少欲望的负荷，才有力气走远，近日宜断舍离。", "2|慎终如始|事情快完成时，仍要像开始时一样谨慎，别在最后松懈。", "2|祸福相倚|眼前的得失都不是定局，坏事里藏着转机，好事里也有隐忧。", "2|天网恢恢|善恶终有报应，不必急于计较，守住自己的本分。", "2|福兮祸伏|顺境时更要留心，低调行事，才能把福气留住。"], "h": ["0|象神加内沙|障碍的扫除者降临，你面前的阻碍将被一一化解，宜开启新事。", "0|莲花出淤泥|身处泥泞也能开出洁净的花，你的处境不会定义你。", "0|拉克什米之赐|丰盛与好运来自勤勉与善行，宜感恩并分享所得。", "0|灯火驱暗|一盏灯足以照亮一屋黑暗，你的善念与努力就是那盏灯。", "0|哈奴曼的勇气|信心与忠诚能让人跨越看似不可逾越的海，勇敢迈步。", "0|晨曦中的梵音|新的一天，新的开始，所有旧账都可以重新书写。", "1|达摩之路|做自己该做的事，不执着于结果，正道自会回应你。", "1|恒河之水|净化来自内心的放下，不必背着旧负担继续上路。", "1|善因善果|今天你种下的每一份善意，都会在日后以某种方式回来。", "1|萨拉斯瓦蒂|学习与创作的好时机，知识和技艺是你最稳的资产。", "1|时间之轮|万事万物都在转动，低谷不会永远，高峰也不会永远。", "1|供养与分享|你所拥有的因分享而更加丰盛，宜行善布施。", "1|克里希纳的笛声|跟随内心的召唤而不是外界的嘈杂，你的方向其实很清楚。", "2|湿婆之舞|旧的结构被打破是为了新的诞生，别抗拒眼前的变动。", "2|业力的功课|眼前的困难是过去选择的回响，诚实面对，便能转化。", "2|放下执着|紧握的手无法接受新的礼物，宜放手让事情流动。", "2|苦行与耐心|修炼需要时日，现在的清苦是为后面的收获铺路。", "2|卡莉的洗涤|破坏旧习的力量在你身边，直面恐惧，才能得到自由。", "2|迷雾中的行者|看不清前路时，只需看清脚下一步，其余交给时间。", "2|无常观|一切皆变，不必为眼前的失去过度悲伤，也别为得意而自满。"]},VR={"c": [["愿你平安。", "愿你安心等候。", "愿你靠着盼望站稳。"], ["感谢与赞美。", "一步一步来。", "你并不孤单。"], ["愿光照你前路。", "安静，聆听。", "交托出去，心就轻了。"], ["去爱人如己。", "凡事谨慎，也要信靠。", "先饶恕，再前行。"], ["愿恩典与你同行。", "在困难中仍存盼望。", "黑夜过后必有黎明。"]], "d": [["今日宜动。", "宜静观其变。", "宜守不宜攻。"], ["顺势而为。", "慢一步亦无妨。", "宜自省。"], ["心诚则灵。", "莫急莫躁。", "退一步海阔天空。"], ["善行积德。", "谨言慎行。", "养精蓄锐。"], ["天地自有安排。", "静待时机。", "返回本心。"]], "h": [["愿你被祝福。", "愿耐心陪伴你。", "愿你放下重担。"], ["吉祥如意。", "一切自有时节。", "向内看，答案在心。"], ["愿光明常伴。", "慢慢来，不必急。", "你比想象中坚强。"], ["多行善举。", "别忘了感恩。", "以平常心接受。"], ["愿平安喜乐。", "心安即是归处。", "以爱化解一切。"]]};
+var SS=["灵签求得第一枝，龙虎风云际会时；一旦凌霄扬自得，任君行步喜相宜。", "枯木逢春尽发新，花香叶茂喜欣欣；荣华富贵天注定，太白星君降福临。", "冲风冒雨去还归，役役劳心似燕儿；衔得泥来成垒后，到头垒坏复成泥。", "调雏凤出林间，毛羽丰满飞上天；从此声名扬四海，任君自在乐无边。", "一山如画对清江，门里团圆事事双；谁料半途分折去，空帏无语对银缸。", "何劳鼓瑟更吹笙，寸步如登万里程；彼此怀疑不相信，休将私意暗欺人。", "莺语燕呢喃，花开满院香；东君如借力，一跃入仙乡。", "鸣鸠争巢，鹊儿让之；纵然得志，终非久计。", "瑶琴一曲奏新腔，明月清风满画堂；自得其乐无忧虑，逍遥自在胜仙乡。", "一轮明月照行人，万里无云夜气清；莫道前途无知己，天下谁人不识君。", "杨柳垂金丝，春风拂面吹；若逢贵人助，万事尽相宜。", "水中明月本无捞，莫向虚空空自劳；若得回头寻正道，免教一世受煎熬。", "岭南初报一枝梅，竹外桃花三两开；戏蝶狂蜂飞舞处，不知春色为谁来。", "为爱幽兰一朵香，不辞跋涉入山冈；谁知山路多险阻，空手归来空断肠。", "斧斤持以入山林，未得之时那处寻；损了良材无用处，劝君留住待春临。", "天边消息实难凭，莫信狂言妄自惊；且待春来花发后，自然喜气满门庭。", "秋水蒹葭白露凝，盈盈一水隔佳人；欲渡无舟空自叹，不如退步且安身。", "杜鹃啼血泪如丝，声声哀怨为谁悲；若得春风吹暖日，依然花开满枝头。", "干戈未息事难成，且向山林隐姓名；待到太平重见日，自然富贵耀门庭。", "枯木逢春色欲华，无端风雨又吹花；劝君莫作无益事，且守清贫度岁华。", "天边月缺又重圆，花落花开自有时；莫道春光容易老，须知秋色更相宜。", "秋来黄叶落纷纷，唯有苍松翠柏存；莫道岁寒无知己，患难相扶见真心。", "一场春梦几多时，富贵荣华总不知；若得回头寻正道，免教一世受奔驰。", "一叶孤舟泛大海，风波险恶实难行；若得平安登彼岸，须防暗礁与狂风。", "雷霆霹雳震天响，惊起蛟龙出海门；从此风云际会日，一举成名天下闻。", "心事重重未得开，犹如明月被云遮；若要云开见月日，须待清风阵阵来。", "天寒地冻水成冰，须待春风暖气生；若得阳和回大地，自然万物尽欣荣。", "东风吹散满天云，一轮红日照乾坤；从此光明无阻碍，任君行步乐欣欣。", "秋风起兮白云飞，草木黄落兮雁南归；不如归去享清福，何必他乡空自悲。", "春色满园关不住，一枝红杏出墙来；莫道芳心无主宰，须防蜂蝶乱飞来。", "万丈高楼平地起，须知根基要牢固；若得神明暗相助，自然功成名就时。", "万事俱备只欠风，东风一到便成功；若逢贵人相提携，一跃龙门在眼中。", "山重水复疑无路，柳暗花明又一村；莫道前途多险阻，须知贵人在前村。", "耕田历山心自安，不求富贵不求官；谁知天意怜忠孝，一朝选入帝王家。", "西天取经路迢迢，九九八十一难熬；若无坚定恒心在，半途而废空自劳。", "高卧东山自有春，不求名利不求名；一朝天子来征召，辅佐江山立大功。", "扁舟一叶五湖游，风清月白任去留；从此抛开名利锁，逍遥自在乐悠悠。", "采菊东篱下，悠然见南山；世事如浮云，何必苦相攀。", "兄弟相让本美德，谁知饿死首阳山；世事难料多变幻，劝君莫作过头事。", "高山流水遇知音，一朝琴碎空伤心；世事无常多聚散，劝君莫作痴情人。", "一叶扁舟泛大川，风平浪静好行船；若逢顺水推舟去，万里前程在眼前。", "美人计策本难行，全凭智谋与忠诚；若得天时地利合，一举成功天下惊。", "云横秦岭家何在，雪拥蓝关马不前；莫道前途无去路，须知贵人在前边。", "广寒宫殿甚清幽，嫦娥起舞乐悠悠；一场春梦醒来后，依旧人间万事愁。", "蛰龙已出深渊底，一跃飞腾上九天；从此风云际会日，功成名就耀祖先。", "积怨多年终得雪，沉冤昭雪见青天；从此扬眉吐气日，万事如意乐绵绵。", "同窗共读情意深，谁料分离两地分；若得化蝶双飞去，也算人间一段姻。", "当垆卖酒本清贫，全凭夫妻一条心；若得日后荣华日，莫忘当年患难情。", "立志虽高力未逮，空言大话总难成；不如脚踏实地去，免教人笑是狂生。", "一夜白头出昭关，前途险阻尽消散；若逢贵人相接引，从此平步上青云。", "一片红叶随水流，牵起人间一段缘；莫道天涯无知己，千里姻缘一线牵。", "家贫无油夜读书，凿壁偷光苦用功；有朝一日成大器，方知苦尽甘来时。", "弹铗高歌无鱼食，谁知日后立大功；莫道眼前多冷落，须知伯乐在其中。", "不知庄周梦蝴蝶，还是蝴蝶梦庄周；世事茫茫难分辨，何必苦苦去追求。", "金枝玉叶配良缘，虽有波折终团圆；劝君莫作意气事，忍让三分万事全。", "醉卧桃园不知春，醒来依旧一闲人；莫道神仙无妙计，只因凡心未尽除。", "山中观棋不知年，归来世事已变迁；莫道光阴容易过，须知把握在眼前。", "塞翁失马莫悲伤，谁知日后得良驹；世事祸福难预料，劝君凡事莫慌张。", "清风徐来水波兴，泛舟赤壁赏月明；抛开世俗烦心事，自得其乐过一生。", "水中明月影团圆，伸手捞时却成空；劝君莫作痴心想，脚踏实地好做人。", "十二金牌召岳飞，功成垂成却难为；世事难料多阻碍，劝君凡事莫强求。", "周游列国道难行，坚守初心不改更；莫道眼前多冷落，千秋万代留美名。", "一箪食来一瓢饮，陋巷居之亦自安；莫道清贫无福气，心安理得胜做官。", "败军之将不言勇，退步抽身保安全；莫道眼前失面子，留得青山在眼前。", "兵败会稽受屈辱，卧薪尝胆待时机；若得天时地利合，一举灭吴扬眉吐气。", "路见不平拔刀助，仗义行侠美名扬；好人自有好报应，逢凶化吉得安康。", "昔日囚徒今作相，全凭鲍叔识英才；莫道眼前多困顿，须知伯乐在前方。", "渭水垂钓八十载，一朝遇到周文王；从此辅佐兴周室，功成名就耀四方。", "大雪纷飞路难行，马蹄踯躅心自惊；若逢贵人相指点，方知前路有光明。", "得失无常莫挂怀，祸福相依自循环；保持平常心看待，自然平安度岁华。", "涸辙之鱼急求水，远水难救近火急；若得眼前甘露降，方能起死又回生。", "寒冬腊月卧冰上，一片孝心感动天；冰破鲤鱼双跃出，诚心所至金石开。", "十年寒窗无人问，一举成名天下知；莫道眼前多辛苦，苦尽甘来自有时。", "天旱求雨雨不来，空费心机枉自哀；世事难违天意定，劝君莫作强求心。", "才高八斗人称赞，一朝金榜挂名时；莫道出身多贫寒，全凭真才实学赢。", "隐居海滨心自宽，不慕荣华不慕官；一朝天子来征召，辅佐朝纲保平安。", "无端平地起风波，遭人陷害受折磨；莫道青天无眼目，沉冤终有昭雪日。", "暮春三月天气新，浴乎沂水舞雩风；咏而归去心自乐，逍遥自在胜神仙。", "阵前招亲本奇缘，英雄豪杰配红颜；只要两情真意合，何必拘泥旧礼法。", "杯弓蛇影本虚惊，真相大白心自明；从此消除疑虑后，万事顺遂乐升平。", "归去来兮田园荒，抛开名利心自凉；莫道世间无乐土，清风明月在故乡。", "击磬声声韵悠扬，知音未遇莫悲伤；坚守本心行正道，自有一日名声扬。", "叱石成羊显神通，全凭修道与用功；莫道世间无奇事，诚心所至自成功。", "怀才不遇去投明，谁知前路亦难行；世事难料多波折，劝君凡事莫轻行。", "三顾草庐见孔明，诚心诚意感动天；从此君臣相得日，三分天下立大功。", "截发延宾情意深，家贫无奈苦用心；世事艰难多困顿，劝君凡事莫强求。", "一合酥字戏群臣，聪明反被聪明误；世事难料多风险，劝君切忌太张狂。", "夫妻分离两地愁，珍珠为记盼回头；若要破镜重圆日，须待风波平息后。", "直钩垂钓在渭滨，不钓凡鱼钓王侯；守得云开见月日，一朝富贵耀门庭。", "家贫如洗灶无烟，安贫乐道心自宽；莫道眼前多困苦，苦尽甘来自有天。", "嫦娥奔月居广寒，独自清高影孤单；莫道天上风光好，不如人间有温暖。", "题桥立志誓不还，不成功名誓不归；全凭毅力与才学，终有一日耀门楣。", "三月不知肉滋味，全神贯注乐其中；若得专心致志去，自然万事尽成功。", "高山流水觅知音，一曲瑶琴万古传；若逢贵人相提携，从此平步上青云。", "天塌地陷实难补，炼石劳心空自苦；世事难违天意定，劝君莫作无益功。", "竹林七贤名声扬，全凭知己相推举；莫道眼前无去路，须知贵人在身旁。", "泥马渡江显神灵，逢凶化吉得安宁；从此平步青云去，万事如意乐升平。", "投军报国本忠心，谁知屡遭小人欺；功劳被夺空自叹，劝君凡事莫强争。", "东篱采菊乐悠然，秋色满园喜气添；从此抛开名利事，逍遥自在胜神仙。", "击鼓催花花便开，春风得意喜颜开；从此万事皆顺遂，富贵荣华滚滚来。"],SJ=["这是第一支上上签，象征时来运转、风云际会。过去所有的努力都将迎来回报，如同飞龙在天，无论事业、财运还是婚姻，万事顺遂，可放手去拼搏。", "如同枯木在春天重新发芽，困境即将过去，迎来生机与转机。贵人运极佳，原本停滞不前的事务会突然出现好消息，属于先苦后甜的吉兆。", "凡事辛劳却徒劳无功，就像燕子辛苦衔泥筑巢，最后巢穴却毁坏重归于泥。提醒目前切忌盲目投资或强求，宜守旧安分，静待时机，避免白费心机。", "雏凤经过悉心培育终于羽翼丰满、展翅高飞。意味着前期的积累和学习已经足够，现在到了展示才华、获得认可的时候，循序渐进必有收获。", "表面看似风景如画、事事圆满，实则暗藏波折与分离之象（或需经历忍辱负重的过程）。提示在顺境中要居安思危，面对暂时的委屈或变故需保持忍耐，切忌意气用事。", "此签虽列上吉，但重在“修心与诚信”。无需费尽心思去讨好他人，目前阻碍在于彼此猜忌。只要坦诚相待、不存私心，误会自会消除，一切将步入正轨。", "春意盎然、鸟语花香之象。只要得到贵人（东君）的相助，就能一飞冲天，实现愿望。适合积极争取机会，出门遇贵人，名利双收。", "斑鸠强占了喜鹊的巢穴，虽然暂时得逞，但并非长久之计。提醒做事要名正言顺、脚踏实地，切忌投机取巧或侵占他人利益，否则得而复失。", "心境平和、悠然自得之象。不与世俗争名夺利，反而能获得内心的安宁与实际的福气。凡事顺其自然，不过度执着，自会有好结果。", "局势明朗，犹如明月高照、万里无云。虽然目前可能觉得孤单或无人理解，但只要坚持正道，很快就会遇到赏识你的伯乐与知己。", "如春风拂柳，柔和顺畅。目前运势平稳上升，缺少的只是一股东风（贵人提携）。平时多结善缘，关键时刻自然有人拉你一把。", "李白醉酒捞月，终究是一场空。警示目前所追求的目标可能虚无缥缈、不切实际。应当及时止损，认清现实，回归务实的道路，方能免受煎熬。", "寒冬将尽，春意初露，但时机尚未完全成熟。就像踏雪寻梅，虽看到希望的苗头，仍需耐心等待盛放之时，切忌操之过急。", "为了追求心仪的目标不辞辛劳，但过程充满险阻，甚至可能暂时无功而返。遇到挫折不要气馁，这只是人生的磨砺（如东坡被贬却写出千古名篇），退一步海阔天空。", "拿着斧头进山砍树，却找不到合适的木材，盲目乱砍反而损坏了好材料。目前不宜轻举妄动，更不要强行改变现状，保留实力等待春天的到来才是上策。", "道听途说的消息不可轻信，不要因为外界的谣言或变化而自己吓自己。保持冷静和定力，等到时机成熟，自然会有真正的喜事降临。", "理想与现实之间隔着一条河，目前缺乏渡河的工具（条件不成熟）。与其在岸边空叹息，不如先退一步充实自己，等待船只（机会）的到来。", "虽然目前正经历痛苦、委屈或思念，仿佛杜鹃啼血般艰难，但寒冬终会过去。只要熬过这段低谷期，迎着春风，依然能够重新绽放光彩。", "外界环境动荡不安、竞争激烈，此时强出头很难成事。最好的策略是低调行事、韬光养晦，避开纷争，等到大环境稳定后再图发展。", "眼看事情刚有起色，却又遭遇突如其来的风雨波折。提醒当前运势反复，不要去做冒险或无益的折腾，安分守己、踏实度日最为稳妥。", "世事如同月亮的圆缺与花开花落，都有其自然规律。眼前的失意只是暂时的，不必为错过眼前的机会而懊恼，秋天的收获往往比春天的繁华更加实在。", "在环境变差或遇到困难时，才能看出谁是真正的朋友。此签主“人和”与“忠诚”，适合与志同道合的人合作，只要彼此真诚相待，患难与共必能成就一番事业。", "如同黄粱一梦，眼前的繁华或执念可能虚幻不实。提醒切忌沉迷于不切实际的幻想或贪念中，应当脚踏实地，珍惜眼前拥有的真实生活。", "如同孤舟航行在风浪之中，目前处境孤立无援且危机四伏。凡事切忌冒险冲动，宜守不宜攻，多听取长辈或专业人士的意见，谨慎保平安为第一要务。", "虽然前期经历过贫寒或压抑，但厚积薄发，一旦时机成熟便能如蛟龙出海，一鸣惊人。目前需要耐心等待那个触发变化的契机。", "心中充满烦恼与纠结，局势就像被乌云遮住的月亮，看不清方向。目前难以凭一己之力打破僵局，需要耐心等待外力（清风）来吹散阴霾，切忌在迷茫时做重大决定。", "目前正处于寒冷艰难的“冬天”，凡事受阻、进展缓慢。但正如勾践卧薪尝胆，只要能忍受暂时的委屈与艰难，默默积蓄力量，春天到来时必能东山再起。", "之前的误会、阴霾或阻碍即将一扫而空，迎来光明坦途。运势正在稳步回升，可以逐渐放开手脚去推进计划，心情也会随之开朗。", "在外奔波劳碌虽有收获，但内心难免思乡或感到疲惫。此签提示“适可而止”与“回归本心”，若在外发展遇到瓶颈，不妨考虑回到熟悉的环境或家庭中寻找新的机会与安宁。", "运势旺盛，魅力或才华难以掩盖，容易吸引外界的关注。但需注意“过犹不及”，在感情或人际交往中要保持清醒与克制，谨防烂桃花或因得意忘形而招惹是非。"];
+SJ=SJ.concat(["做大事需要极大的毅力和扎实的基础，不可能一蹴而就。虽然工程浩大、过程艰难，但只要心存善念、脚踏实地，自会得到意想不到的助力，最终大功告成。", "你自身的准备已经非常充分，万事俱备，只差一个关键的外部契机或贵人相助。保持信心，密切留意身边的机会，时机一到便能顺势而起、大获全胜。", "眼前看似遇到了死胡同，实则转角就是新天地。不要因为暂时的困难而放弃，继续向前走，很快就会遇到转机和贵人，打开全新的局面。", "安分守己、踏实做好本职工作，不贪图非分之想。你的勤恳与品德终会被人看到，无需刻意钻营，好机会与福报自会主动找上门来。", "所求之事目标宏大，但过程极其艰难，阻碍重重。如果缺乏破釜沉舟的毅力和耐心，很容易半途而废。提示要做好长期吃苦的准备，唯有坚持到底才能修成正果。", "虽然目前看似处于隐居或蛰伏状态，但实则胸有成竹。无需急于表现自己，保持定力、充实内在，真正属于你的大舞台很快就会出现，届时将大展宏图。", "放下过度的执念与世俗的纠葛，反而能获得真正的自由与快乐。此签主“豁达”与“顺遂”，适合调整心态，享受生活，凡事顺其自然便是最好的安排。", "虽然签诗意境悠闲，但在求事上属于“下下”，意味着所求之事（尤其是功名利禄或强求的感情）难以达成，世事如浮云般虚无。不如放下执念、退一步海阔天空，莫要再苦苦强求。", "原本出于好意或坚持某种原则，却可能导致最终陷入困境。提醒做事要懂得变通，切忌过于固执己见或钻牛角尖，在坚持原则的同时也要兼顾现实的生存之道。", "知音难觅，且容易面临合作破裂、感情受挫或知己分离的遗憾。提醒在人际与感情中要保持平常心，聚散皆有定数，不要因为别人的离开或变故而彻底否定自己。", "如同张骞乘船出使西域，眼下正是顺风顺水、开拓新局面的好时机。只要找准方向并顺势而为，适合出外谋生、拓展业务或开启新计划，前途一片光明。", "事情的成败不能靠蛮力，而需要运用智慧、策略和耐心去周旋。虽然过程中存在一定的风险与变数，但只要时机成熟、谋划得当，依然能够化险为夷、达成所愿。", "表面看似遇到了大雪封山、前路断绝的困境（如韩愈被贬潮州），但这是“塞翁失马”的吉兆。在最艰难的时刻往往暗藏转机，继续坚持向前，前方自会有贵人相助，化凶为吉。", "如同梦游月宫，所见所想虽然美好，但终究是虚幻不实的。提醒在感情、投资或事业规划上切忌沉迷于空想，要尽快回到现实中脚踏实地做事，以免梦醒一场空。", "长期潜伏的蛟龙终于冲出深渊、飞上九天。意味着你怀才不遇的日子即将结束，很快就会遇到赏识你的伯乐或重大机遇，从而一飞冲天，名利双收。", "过去所受的委屈、误解或压抑，终于迎来了洗清和翻身的机会。公道自在人心，只要坚持正义与本心，局面很快就会扭转，从此扬眉吐气。", "虽然彼此情投意合，但现实中却面临重重阻碍与分离的考验。求感情需有面对波折的心理准备；若求其他事务，则表示过程曲折，难以按原计划圆满，需要妥协或换种方式实现。", "目前可能处于放下身段、辛苦打拼的阶段，条件较为清苦。但只要家人或合作伙伴同心协力、不嫌贫爱富，共同熬过这段艰难期，日后必有出头之日。", "志向虽然远大，但目前自身实力和条件还远远不够，容易显得好高骛远、眼高手低。警示切忌空谈大话或盲目冒进，应当收敛心性，从最基础的小事踏实做起。", "虽然在突破瓶颈的过程中耗尽心血、备感煎熬，但只要熬过了最关键的这一关，后面的险阻便会全部消散。前方有贵人接应，从此步步高升。", "意想不到的机缘巧合将带来好消息。此签对感情姻缘尤为吉利，象征着奇妙的缘分；在事业或合作上，也意味着无心插柳柳成荫，会有意料之外的贵人或好机会主动找上门。", "目前资源匮乏、条件艰苦，凡事只能靠自己想办法克服困难。只要保持勤奋好学、刻苦钻研的精神，不抱怨环境，日后必能凭真本事成大器。", "初期可能觉得自己受到冷落、未获重用，甚至想另谋出路。但其实你所处的平台或身边的人暗藏大机缘，只要耐心表现自己的才华，很快就会得到重用并立下大功。", "目前局势迷离，真假难辨，让你感到困惑和迷茫。此时不宜强行做判断或执着于某个结果，不如顺其自然，保持内心的平静，等看清真相后再做打算。", "整体运势不错，事情最终能够圆满解决，但中间容易因为沟通不当、面子问题或一时冲动而引发争执。切记“和气生财”，遇到分歧多忍让三分，自会皆大欢喜。", "目前处于一种随性、略显懈怠或迷茫的状态。提示想要改变现状或得到帮助，首先自己要振作起来，放下贪念与浮躁，端正态度才能迎来转机。", "提醒不要把时间浪费在旁观、犹豫或无关紧要的事情上，否则等回过神来，外界的机会和环境早已发生变化。做事要当机立断，珍惜眼前的宝贵时间。", "虽然名列下下签，意味着眼前可能会遭遇损失、破财或计划受挫，但蕴含着“祸兮福所倚”的哲理。遇到损失切忌惊慌失措或做出过激反应，保持冷静，日后反而可能因祸得福。", "虽然大志向暂时难以施展，但生活安稳、心境开阔。适合放慢脚步，调整心态，享受当下的生活与风景，不必为了身外之物过度焦虑。", "与第12签类似，警示眼前看到的美好利益或机会可能只是镜花水月、虚幻的假象。切忌被表面的诱惑冲昏头脑，脚踏实地、守好本分才不会吃亏。", "眼看事情即将成功，却突然遭遇外部阻挠或被迫中断。提醒目前大环境或上级意愿对你不利，切忌硬碰硬或强行推进，懂得及时止损、顺势退让才是保全自己的智慧。", "坚持正道和原则的过程往往是孤独的，短期内可能得不到世俗的认可或回报。只要守住底线、不随波逐流，你的品格与努力终将在长远的时间里获得应有的尊重与价值。", "物质条件虽然平淡甚至清苦，但内心充实、平安无事就是最大的福气。此签主“知足常乐”，提示目前不宜追求暴利或高风险投资，守成安稳、身体健康便是上佳之选。", "局势明显处于劣势，此时最明智的做法是果断撤退、保留实力，切忌为了所谓的“面子”死撑到底。只要人还在、根本还在，日后自然有东山再起的机会。", "目前正处于低谷期，可能会受到委屈或处于下风。此时需要极强的忍耐力，低调行事、默默积蓄力量，切忌急躁报复，等到时机成熟自然能够反败为胜。", "平时多行善事、乐于助人，积累下的好人缘将在关键时刻发挥作用。即使遇到困难，也会有仗义的贵人挺身而出相助，最终化险为夷。", "虽然目前处境窘迫，甚至背负着过往的失误或误解，但你的才能并未被埋没。只要遇到真正懂你、信任你的贵人（如鲍叔牙），就能摆脱困境、大展拳脚。", "属于“大器晚成”或“久旱逢甘霖”的吉兆。前期的漫长等待与积累都是值得的，只要保持耐心与定力，真正赏识你的大贵人很快就会出现，迎来人生的重大转折。", "目前正处于进退两难、前路迷茫的艰难时刻。单靠自己很难摸索出方向，需要多向有经验的前辈或专业人士请教，得到指点后方能找到突破口。", "事情的进展可能会出现意想不到的波动，暂时的得到未必是福，暂时的失去也未必是祸。用平常心看待眼前的得失成败，不以物喜、不以己悲，自能平稳度过。", "目前面临燃眉之急（尤其是资金周转或迫在眉睫的难题），远大的规划远水救不了近火。当务之急是寻找能够立刻解决眼前困难的实际援助，先渡过难关再图长远。", "虽然目标看似难以实现，环境也十分寒冷苛刻，但只要你怀着无比的真诚、毅力与善心去付出，精诚所至、金石为开，最终依然能够打动人心、达成心愿。", "所有的付出都不会白费，之前的默默耕耘正在为未来的爆发做铺垫。继续坚持努力，特别是求学、考试或晋升之人，只要踏实准备，必有金榜题名之喜。", "天时未到，无论怎么费尽心机去强求，结果依然难以如愿。提醒目前不宜逆势而为，强行推进只会徒增烦恼与损耗，不如顺应天意、耐心等待大环境好转。", "不靠背景和关系，完全凭借自身的真才实学与智慧脱颖而出。只要你有过硬的本领，抓住机会展示自己，就能赢得众人的认可与成功。", "保持低调谦逊的态度，安分守己地做好分内之事。虽然你没有刻意去争夺什么，但你的能力与品德早已声名在外，时机一到自然会被委以重任。", "近期容易遭遇无妄之灾、口舌是非或被人误解冤枉。遇到这种情况千万不要慌乱，只要自身行得正、坐得端，真相终会水落石出，切忌与小人正面纠缠。", "春风和煦、身心舒畅之象。所求之事没有太大的波折与压力，能够按照自己喜欢的方式轻松推进。适合与朋友聚会、外出散心，在愉悦的氛围中收获好运。", "打破常规、不拘一格的奇缘或合作机会。在感情或事业上，可能会遇到与传统观念不同、但非常契合的契机。只要双方真诚相待、目标一致，大胆突破常规反而能成好事。", "之前让你焦虑不安的困扰、误会或心病，其实只是“杯弓蛇影”般的虚惊一场。只要把事情说开、看清真相，所有的疑虑都会烟消云散，运势随之顺畅无比。", "厌倦了外界的纷争与劳碌，适合退一步回归平淡生活。在事业或财务上宜守不宜攻，放下过度的物欲与执念，回老家或守好现有的安稳日子，内心反而更加清净自在。", "如同孔子击磬，虽然暂时无人懂得其中的深意，但依然自得其乐、坚持正道。目前可能感到孤单或不被理解，不必急于向外界证明自己，做好分内之事，终会遇到赏识你的人。", "黄大仙（赤松子）点石成羊的典故，象征着平时积累的福报与功力在关键时刻显现出奇效。只要心存善念、脚踏实地，原本看似不可能的事情也会出现奇迹般的转机。", "虽然想要离开现状去寻找更好的平台，但新环境同样充满阻碍与考验，未必能立刻如愿。提醒目前不宜盲目跳槽、转行或做重大变动，切忌冲动行事，需三思而后行。", "此签主“诚意”与“合作”。无论是求职、合作还是追求感情，只要拿出十足的耐心与真诚，不嫌麻烦地反复沟通，终能打动对方，促成强强联手的佳话。", "虽然待人真诚、用心良苦，但目前自身条件与资源实在有限，甚至到了捉襟见肘的地步。提醒量力而行，不要为了面子或人情而过度消耗自己，先照顾好自身基本盘最为重要。", "警示切忌自作聪明、卖弄才华或得意忘形，否则容易招惹祸端或引起他人的嫉妒与反感。做事应当保持谦逊低调、谨言慎行，方能避开是非与风险。", "目前容易面临分离、误会或事情被迫搁置的局面，心中充满忧虑。短期内难以立刻和好或解决问题，需要经历一段时间的等待与波折，直到风波平息后才有重圆的希望。", "与第68签意境相通，强调“守株待兔”般的定力与眼光。时机未到时，切忌为了蝇头小利而乱了阵脚；保持耐心、稳住心态，真正的大机会终究会属于你。", "目前正处于经济紧张或事业低迷的困难时期，甚至有些捉襟见肘。只要保持乐观豁达的心态，不走歪门邪道，咬牙熬过这段最艰难的日子，命运自然会迎来转机。", "外表看似光鲜亮丽、地位超然，实则内心孤独、高处不胜寒。提醒在追求名利或理想的同时，不要忽略了身边的亲情与人情温暖，适当放下身段会过得更快乐。", "破釜沉舟、背水一战的决心。虽然前路充满未知与挑战，但只要你下定决心、全力以赴去拼搏，不留退路，凭借真才实学终能实现当初许下的宏愿。", "此签主“专注”。目前只要把精力集中在一件事情上，全身心投入去钻研或经营，不受外界杂念干扰，就能达到忘我的境界并取得出色的成绩。", "运势向好，容易在近期遇到志同道合的朋友、合作伙伴或赏识你的贵人。多参与社交或专业交流，真诚展现你的才华，自会有人与你产生共鸣并助你一臂之力。", "所要挽回或解决的局面已经超出了个人能力范围，即使耗尽心血也难以彻底补救。提醒不要再做无谓的挣扎与消耗，学会接受现实、及时止损，另寻出路才是明智之举。", "你的才华与人品已经得到身边朋友或前辈的认可，很快就会有人在背后默默推荐或提携你。平时多维护好人际关系，好消息正通过熟人圈向你走来。", "这是三支上上签之一，主“绝处逢生、神明护佑”。无论之前遇到多大的危机或绝境，都会在关键时刻出现不可思议的转机，彻底摆脱困境，从此一路坦途、大吉大利。", "虽然付出很多努力，但容易遭遇小人嫉妒、功劳被抢或受尽委屈。目前大环境对你不利，切忌与小人正面冲突或争一时之气，忍耐蛰伏、等待公正的时机到来。", "这是最后一支上上签，主“圆满无忧、心想事成”。所求之事不仅能够顺利达成，而且过程轻松愉快，没有烦恼与波折，身心安康、家庭和睦，属于福慧双修的上佳之兆。", "第100签圆满收官，寓意“事半功倍、心想事成”。只要你主动出击、积极行动，外界环境就会立刻给予正向回馈，如同击鼓催花般迅速开花结果，名利与喜事接踵而至。"]);
+var YJ=["宜主动出击、感恩回馈；忌骄傲自满。","宜把握时机、保持联系；忌中途改向。","宜补足细节、小步试探；忌急躁放弃。","宜守成观望、维护旧关系；忌冒进贪快。","宜核实信息、缩小目标；忌轻信与硬碰硬。","宜休息反思、积蓄力量；忌冲动借贷冒险。"];
+var AD={"感情":["关系有向好的迹象，坦诚表达会得到回应。","不必急着定论，用相处的细节去判断，别靠猜。","先照顾好自己的情绪，别在低落时做重大感情决定。"],
+"事业":["有机会被看见，主动展示成果比等待认可更有效。","把手头项目做扎实，积累比转型更划算。","暂缓大动作，先补短板，等下一个窗口。"],
+"财运":["有进账或合作机会，但签字前仍要看清条款。","守住现金流，稳健配置，不追短期暴利。","避免高风险与借贷投入，先保本。"],
+"健康":["状态不错，维持作息运动即可。","保持规律，小毛病别拖。","身体在提醒你休息，不适请及时看医生，签文不能代替诊断。"],
+"学业":["努力会有回报，适合冲刺与报考。","基础题多练，稳扎稳打。","调整方法比加时更重要，可向老师同学求助。"],
+"平安":["整体顺遂，出行日常皆可安心。","日常小心即可，凡事留有余地。","多留意安全细节，遇事先稳住。"]};
+var AGEB=["愿你平安长大，天天开心。","愿你前路有光，勇敢去闯。","愿你肩上的担子，轻一些。","愿您身体康泰，福寿绵长。"];
+var R=[
+{n:"黄大仙祠",e:"🏯",x:22,y:20,c:"#ffcf70",bg:"#5a3d14",alt:"🔔 🪷 🏮",res:"q",
+ st:[["点燃三炷香","香烟袅袅。请合十，默念你的心愿。","ig"],["第一拜","一拜，敬天。","bw"],["第二拜","二拜，敬地。","bw"],["第三拜","三拜，敬黄大仙。心意已达，请摇签。","gg"],["摇签","签筒轻摇……","sh"]]},
+{n:"道观",e:"☯️",x:78,y:20,c:"#7fe0c0",bg:"#134a45",alt:"🔥 🏮 🥢",res:"d",
+ st:[["上香","三清在上，请报上姓名与心愿。","ig"],["作揖","一揖。","bw"],["再作揖","再揖，心意已诚。请掷筊。","gg"],["掷筊","筊杯落地……","th"]]},
+{n:"教堂",e:"⛪",x:22,y:62,c:"#b8c6ff",bg:"#2c2a66",alt:"🕯️ ✝️ 🕯️",res:"c",
+ st:[["点燃蜡烛","烛火轻摇，请安静下来。","ca"],["低头祷告","在心里说出你的心愿，不需要华丽的话。","pr"],["静默聆听","安静一会儿，让心慢慢沉下来。","pr"],["领受指引","烛光渐亮……","pr"]]},
+{n:"印度庙",e:"🛕",x:78,y:62,c:"#ffa6d2",bg:"#6a1f45",alt:"🌺 🪔 🔔",res:"h",
+ st:[["献上鲜花","花瓣纷飞，请献上你的敬意。","fl"],["点亮油灯","一盏灯，一个心愿。","la"],["摇铃","铃声清脆，神明已听见。请接受祝福。","bw"],["接受祝福","祝福降临……","pr"]]}];
+/* ---------- flow ---------- */
+function show(n){["s0","s1","s2","s3"].forEach(function(s){$(s).className=s==="s"+n?"on":""})}
+var me=$("me"),cur=null,stepI=0;
+$("b0").onclick=function(){ac();U.n=$("nm").value.trim()||"旅人";U.a=age();U.w=$("ws").value.trim();
+ me.innerHTML=av(U.g,U.a,44);me.style.left="50%";me.style.top="92%";SD.pad&&S("pad");show(1)};
+var mp=$("map");R.forEach(function(r,i){var b=document.createElement("button");b.className="bld";b.style.left=r.x+"%";b.style.top=r.y+"%";b.style.setProperty("--c",r.c);b.innerHTML="<span>"+r.e+"</span><b>"+r.n+"</b>";
+ b.onclick=function(){go(r)};mp.appendChild(b)});
+function go(r){if(me.className==="walk")return;cur=r;me.className="walk";$("mt").textContent=U.n+"正走向"+r.n+"……";me.style.left=r.x+"%";me.style.top=(r.y+16)+"%";
+ var iv=setInterval(function(){S("step")},330);
+ setTimeout(function(){clearInterval(iv);me.className="";enter(r)},2400)}
+function enter(r){stepI=0;document.body.style.setProperty("--b2",r.bg);$("rt").textContent=r.n;$("altar").innerHTML=r.alt.split(" ").map(function(c){return"<i>"+c+"</i>"}).join("");
+ $("altar").style.setProperty("--g",0);$("prog").textContent="你站在"+r.n+"的殿前。";$("act").textContent=r.st[0][0];$("act").disabled=false;S("pad");show(2)}
+$("act").onclick=function(){var r=cur,s=r.st[stepI],b=this;b.disabled=true;fx(s[2]);stepI++;
+ $("altar").style.setProperty("--g",stepI/r.st.length);
+ if(stepI<r.st.length){$("prog").textContent=s[1];setTimeout(function(){b.textContent=r.st[stepI][0];b.disabled=false},1300)}
+ else{$("prog").textContent=s[1];setTimeout(reveal,s[2]==="sh"?2300:1700)}};
+function wp(){var t=W.reduce(function(a,b){return a+b}),r=Math.random()*t,i=0;for(;i<W.length;i++){r-=W[i];if(r<0)break}return i}
+function pk(a,t){var p=a.filter(function(x){return x[0]===t});return p[Math.floor(Math.random()*p.length)]}
+function reveal(){var r=cur,head,tier,sub,poem="",mean,yj="",i=Math.floor(Math.random()*100),no=i*37%100+1;
+ if(r.res==="q"){var g=+GR[i];head=GL[g];tier=g<2?0:g<4?1:2;sub="第 "+(i+1)+" 签 · "+DG[i];poem=SS[i];mean=SJ[i]||HM[g][i%6];yj=YJ[[0,1,2,3,5][g]]}
+ else{var m=MOT[r.res][i%20].split("|"),v=Math.floor(i/20);tier=+m[0];head=m[1];sub="第 "+no+(r.res==="c"?" 则":" 签");mean=m[2]+VR[r.res][v][tier]}
+ var ab=U.a<13?0:U.a<18?1:U.a<60?2:3;
+ $("res").innerHTML='<div class="who">'+av(U.g,U.a,48)+'<div>'+esc(U.n)+" · "+r.n+" · "+sub+(U.w?"<br>所求："+esc(U.w):"")+'</div></div><div class="grade t'+tier+'">'+head+'</div>'+(poem?'<div class="poem">'+poem.replace(/([，；])/g,"$1<br>")+'</div>':"")+'<h3>指引</h3><p>'+mean+'</p><h3>'+U.c+'</h3><p>'+AD[U.c][tier]+'</p>'+(yj?'<h3>宜忌</h3><p>'+yj+'</p>':"")+'<p style="margin-top:14px">'+esc(U.n)+"，"+AGEB[ab]+'</p><p class="fine">内容为娱乐创作，请勿作为投资、医疗或重大决定的依据。</p>';
+ $("flash").classList.remove("go");void $("flash").offsetWidth;$("flash").classList.add("go");S("rev");many("sp",innerWidth/2,innerHeight/3,70);if(tier===0)many("pt",0,0,30);show(3)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("b3a").onclick=function(){$("mt").textContent="选择下一座殿堂，或者回到上一座再许一愿。";show(1)};
+$("b3b").onclick=function(){$("ws").value="";show(0)};
 })();
 </script>
 </body>
